@@ -10,7 +10,28 @@ type Props = {
 }
 
 export function TaskDetailModal(props: Props) {
-  if (!props.open || !props.task) return null
+  if (!props.open) return null
+
+  if (!props.task) {
+    return createPortal(
+      <div className="fixed inset-0 z-[110]">
+        <button type="button" aria-label="Close task detail" className="absolute inset-0 bg-black/60" onClick={props.onClose} />
+        <div className="relative mx-auto mt-10 w-[min(640px,90vw)] rounded-2xl border border-slateInk/60 bg-slateInk/10 p-5 shadow-soft">
+          <div className="mb-4 flex items-start justify-between">
+            <div>
+              <div className="text-lg font-semibold text-slate-100">タスク詳細</div>
+              <div className="text-xs text-slate-300">選択中のタスク情報を取得できませんでした</div>
+            </div>
+            <button type="button" onClick={props.onClose} className="rounded-md bg-white/5 px-3 py-1.5 text-sm text-slate-200 ring-1 ring-white/10">
+              閉じる
+            </button>
+          </div>
+          <div className="rounded-xl bg-slateNavy/40 p-3 text-sm text-slate-200">タスクが見つかりません。タスク一覧から再選択してください。</div>
+        </div>
+      </div>,
+      document.body
+    )
+  }
 
   const task = props.task
   const checklist = buildCompletionChecklist(task)
