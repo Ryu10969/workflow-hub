@@ -69,11 +69,20 @@ export function wbsReducer(state: WbsState, action: WbsAction): WbsState {
     case 'INIT_TASKS':
       return { ...state, tasks: action.payload }
     case 'OPEN_TASK_DETAIL':
-      return { ...state, selectedTaskId: action.payload.taskId, isTaskDetailOpen: true }
+      return {
+        ...state,
+        selectedTaskId: action.payload.taskId,
+        isTaskDetailOpen: true,
+        isAutoDraftOpen: false,
+      }
     case 'CLOSE_TASK_DETAIL':
       return { ...state, selectedTaskId: null, isTaskDetailOpen: false }
     case 'OPEN_AUTO_DRAFT':
-      return { ...state, isAutoDraftOpen: true }
+      return {
+        ...state,
+        isAutoDraftOpen: true,
+        isTaskDetailOpen: false,
+      }
     case 'CLOSE_AUTO_DRAFT':
       return { ...state, isAutoDraftOpen: false }
     case 'SET_AUTO_DRAFT_PROJECT_TYPE':

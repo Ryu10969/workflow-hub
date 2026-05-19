@@ -1,3 +1,4 @@
+import type { Dispatch } from 'react'
 import { createPortal } from 'react-dom'
 import type { WbsAction } from '../reducer'
 import type { AutoDraftForm, Task, TeamMember, WbsTemplate } from '../types'
@@ -7,7 +8,7 @@ type Props = {
   open: boolean
   form: AutoDraftForm
   templates: WbsTemplate[]
-  dispatch: React.Dispatch<WbsAction>
+  dispatch: Dispatch<WbsAction>
   onClose: () => void
 }
 
@@ -70,9 +71,9 @@ export function AutoDraftModal(props: Props) {
   const selectedTemplate = props.templates.find((template) => template.projectType === props.form.projectType) ?? null
 
   return createPortal(
-    <div className="fixed inset-0 z-[120]">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
       <button type="button" aria-label="Close auto draft" className="absolute inset-0 bg-black/60" onClick={props.onClose} />
-      <div className="relative mx-auto mt-10 flex w-[min(960px,90vw)] max-h-[85vh] flex-col overflow-hidden rounded-2xl border border-slateInk/60 bg-slateInk/10 shadow-soft">
+      <div className="relative flex w-full max-w-[960px] max-h-[85vh] flex-col overflow-hidden rounded-2xl border border-slateInk/60 bg-slateInk/10 shadow-soft">
         <div className="flex items-center justify-between border-b border-slateInk/60 bg-[#1E293B] px-6 py-4">
           <div>
             <div className="text-lg font-semibold text-slate-100">Auto Draft from Template</div>
