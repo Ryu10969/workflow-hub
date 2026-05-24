@@ -50,6 +50,7 @@ export function WbsPage(props: Props) {
 
     const onLeftScroll = () => {
       if (isSyncingYRef.current) return
+      if (leftBody.scrollTop === rightBody.scrollTop) return
       isSyncingYRef.current = true
       rightBody.scrollTop = leftBody.scrollTop
       requestAnimationFrame(() => {
@@ -59,6 +60,7 @@ export function WbsPage(props: Props) {
 
     const onRightScroll = () => {
       if (isSyncingYRef.current) return
+      if (rightBody.scrollTop === leftBody.scrollTop) return
       isSyncingYRef.current = true
       leftBody.scrollTop = rightBody.scrollTop
       requestAnimationFrame(() => {

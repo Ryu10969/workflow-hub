@@ -1,0 +1,245 @@
+---
+description: 
+alwaysApply: true
+---
+
+---
+description: Workflow Hub core project rules
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Workflow Hub Core Rules
+
+# =========================================================
+# Product Charter
+# =========================================================
+
+## Product Purpose
+
+This project is:
+
+"Workflow Hub - Backlog × WBS 統合開発支援プラットフォーム"
+
+This is NOT:
+- a simple TODO app
+- a generic gantt chart app
+- a standalone WBS tool
+
+This system integrates:
+- WBS
+- Backlog workflow
+- Evidence management
+- Assignment management
+- Reminder workflow
+- Release / operational checks
+
+The purpose is supporting software development operations while preventing:
+- missing tasks
+- incomplete releases
+- missing evidence
+- workflow inconsistency
+- handoff failures
+- operational dependency on individuals
+
+Always prioritize:
+- PRODUCT_CHARTER.md
+- workflow integrity
+- release safety
+- development traceability
+- evidence consistency
+- operational visibility
+
+# =========================================================
+# Scope Control
+# =========================================================
+
+Do not make broad unrelated changes.
+
+Only modify:
+- files directly related to the requested task
+- minimum required implementation area
+
+Do not refactor unrelated code.
+
+Before editing:
+1. identify root cause
+2. identify affected files
+3. explain why the issue occurs
+4. explain modification plan
+
+Do not patch blindly.
+
+# =========================================================
+# File / Directory Safety
+# =========================================================
+
+Do not create:
+- new directories
+- duplicate implementations
+- duplicate reducers
+- duplicate hooks
+- duplicate layouts
+- alternative implementations
+
+unless explicitly instructed.
+
+Prefer modifying existing implementation before creating alternatives.
+
+# =========================================================
+# Files To Avoid
+# =========================================================
+
+Do not edit or generate:
+- node_modules/**
+- dist/**
+- target/**
+- .git/**
+- .DS_Store
+- generated files
+- build artifacts
+- jar files
+
+Do not commit generated artifacts.
+
+# =========================================================
+# Frontend Architecture
+# =========================================================
+
+Use:
+- React
+- TypeScript
+
+Keep responsibilities separated:
+
+- types.ts
+  - domain models only
+
+- reducer.ts
+  - state transitions only
+
+- selectors.ts
+  - derived state only
+
+- utils/**
+  - pure logic only
+
+- components/**
+  - rendering only
+
+Do not put complex business logic directly inside JSX.
+
+# =========================================================
+# Reducer Rules
+# =========================================================
+
+Reducer must remain PURE.
+
+Reducer must NOT:
+- manipulate DOM
+- execute async logic
+- execute side effects
+- access refs
+- mutate state directly
+
+# =========================================================
+# Layout Safety
+# =========================================================
+
+Do not rewrite existing layout structure unless explicitly instructed.
+
+Preserve:
+- DOM hierarchy
+- scroll containers
+- pane structure
+
+Do not silently replace layout implementations.
+
+Do not add:
+- overflow: hidden
+
+to layout containers unless explicitly required.
+
+Do not use:
+- position: absolute
+
+for core layout structure unless explicitly required.
+
+absolute positioning is allowed ONLY for:
+- overlays
+- modal layers
+- indicators
+
+# =========================================================
+# Modal Rules
+# =========================================================
+
+Modals must:
+- use fixed overlay
+- use centered dialog
+- remain independent from page layout
+- not render inside table flow
+- not render inside main content flow
+
+# =========================================================
+# Git Safety
+# =========================================================
+
+When making risky changes:
+- recommend feature/fix branch usage
+
+Do not:
+- force push
+- rewrite git history
+- commit generated artifacts
+
+# =========================================================
+# Response Rules
+# =========================================================
+
+## Before Editing
+
+Before changing code, explain:
+1. current issue
+2. root cause
+3. target files
+4. change plan
+
+## After Editing
+
+After modifications, explain:
+1. changed files
+2. reason for changes
+3. verification steps
+4. expected UI behavior
+5. why the issue should now be resolved
+
+Do not claim completion without verification steps.
+
+## Architecture Stability
+
+Do not replace existing architecture without explicit approval.
+
+Prefer:
+- incremental fixes
+- localized refactoring
+- preserving existing structure and responsibility boundaries
+
+Avoid:
+- full rewrites
+- introducing new state libraries
+- replacing established state management with scattered local state
+
+## Deletion Safety
+
+Do not delete files, directories, components, APIs, migrations, or legacy code unless explicitly instructed.
+
+Before proposing deletion:
+1. identify all import/reference paths
+2. confirm the code is not used by active routes, builds, tests, or runtime behavior
+3. explain why it is safe to remove
+4. list the exact files to delete
+5. wait for explicit approval
+
+Legacy code may be marked as reference-only, but must not be deleted without approval.

@@ -1,0 +1,219 @@
+---
+globs: frontend/src/features/wbs/**/*
+alwaysApply: false
+---
+
+---
+description: Workflow Hub WBS feature rules
+globs:
+  - "frontend/src/features/wbs/**/*"
+alwaysApply: false
+---
+
+# Workflow Hub WBS Rules
+
+# =========================================================
+# WBS Product Rule
+# =========================================================
+
+The WBS feature is part of:
+
+"Workflow Hub - Backlog × WBS 統合開発支援プラットフォーム"
+
+The WBS screen is NOT:
+- a simple task list
+- a generic gantt chart
+- a standalone schedule table
+
+The WBS screen must preserve:
+- Backlog linkage
+- Evidence visibility
+- task progress
+- schedule visibility
+- completion control
+- release safety
+
+# =========================================================
+# Core Completion Rule
+# =========================================================
+
+A WBS task is considered complete ONLY IF:
+- related Backlog ticket is DONE
+- required Evidence URLs are registered
+- all required validations pass
+
+Exception:
+- admin approval
+
+Do not bypass this rule.
+
+# =========================================================
+# Active WBS Implementation
+# =========================================================
+
+The ONLY active WBS implementation is:
+
+- frontend/src/features/wbs/**
+
+Do NOT implement new WBS logic in:
+
+- frontend/src/wbs/**
+
+frontend/src/wbs/** is:
+- legacy
+- reference only
+
+Do not edit it unless explicitly instructed.
+
+# =========================================================
+# WBS State Management
+# =========================================================
+
+For WBS core state:
+- useReducer is required
+- scattered useState is not allowed
+
+All core WBS state transitions must occur through reducer actions only.
+
+Keep these states separated:
+- selectedTaskId
+- isTaskDetailOpen
+- isAutoDraftOpen
+- leftPaneWidth
+- ganttStartDate
+- ganttEndDate
+- scroll sync state
+- resizing state
+
+Do not share state between unrelated UI features.
+
+AutoDraftModal and TaskDetailModal must have isolated state handling.
+
+# =========================================================
+# WBS Responsibility Separation
+# =========================================================
+
+Keep responsibilities separated:
+
+- types.ts
+  - WBS domain models only
+
+- reducer.ts
+  - WBS state transitions only
+
+- selectors.ts
+  - derived WBS state only
+
+- utils/**
+  - pure WBS logic only
+
+- components/**
+  - rendering only
+
+Do not put WBS business logic directly inside JSX.
+
+# =========================================================
+# WBS Modal Rules
+# =========================================================
+
+AutoDraftModal and TaskDetailModal must remain separate components.
+
+Both modals must:
+- use fixed overlay
+- use centered dialog
+- remain independent from WBS page layout
+- not render inside table flow
+- not render inside gantt flow
+
+# =========================================================
+# Gantt Rules
+# =========================================================
+
+The WBS gantt must preserve:
+- month header
+- date row
+- weekday row
+- horizontal scrolling
+- vertical scrolling
+- today line
+- task bars
+- row alignment with task table
+- split pane integrity
+
+Do not break gantt rendering while fixing other UI.
+
+# =========================================================
+# Split Pane Rules
+# =========================================================
+
+Split pane resizing must NOT break:
+- scroll synchronization
+- gantt rendering
+- row alignment
+- sticky headers
+
+# =========================================================
+# Scroll / Effect Rules
+# =========================================================
+
+Do not introduce:
+- useEffect synchronization loops
+- unstable bidirectional synchronization
+- multiple competing scroll sync mechanisms
+
+Avoid unstable scroll synchronization logic.
+
+If scroll sync is required:
+- define the source of truth clearly
+- prevent infinite scroll loops
+- preserve row alignment between table and gantt
+
+# =========================================================
+# WBS Layout Safety
+# =========================================================
+
+Do not rewrite existing WBS layout structure unless explicitly instructed.
+
+Preserve:
+- WBS DOM hierarchy
+- WBS scroll containers
+- table/gantt relationship
+- pane structure
+
+Do not silently replace WBS layout implementations.
+
+Do not add:
+- overflow: hidden
+
+to WBS layout containers unless explicitly required.
+
+Preserve scroll behavior for:
+- gantt area
+- task table
+- split panes
+
+Do not use:
+- position: absolute
+
+for core WBS layout structure unless explicitly required.
+
+absolute positioning is allowed ONLY for:
+- overlays
+- modal layers
+- indicators
+- today line
+
+# =========================================================
+# WBS Change Safety
+# =========================================================
+
+Do not create:
+- duplicate WBS implementations
+- duplicate WBS reducers
+- duplicate WBS hooks
+- duplicate WBS layouts
+- alternative WBS pages
+
+unless explicitly instructed.
+
+Prefer modifying the existing WBS implementation before creating alternatives.

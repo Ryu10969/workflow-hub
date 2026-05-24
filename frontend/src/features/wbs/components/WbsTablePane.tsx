@@ -43,7 +43,7 @@ export function WbsTablePane(props: Props) {
 
   return (
     <section className="flex h-full w-full min-w-0 flex-col rounded-xl border border-slateInk/60 bg-slateInk/10">
-      <div ref={props.headerRef} className="overflow-x-auto overflow-y-hidden border-b border-slateInk/60">
+      <div ref={props.headerRef} className="overflow-hidden border-b border-slateInk/60">
         <div className="grid min-w-[1900px] items-center px-2 text-[11px] font-semibold text-slate-200" style={{ height: WBS_HEADER_HEIGHT, gridTemplateColumns: templateColumns }}>
           {TABLE_COLS.map((col) => (
             <div key={col.key} className="truncate">
@@ -52,7 +52,7 @@ export function WbsTablePane(props: Props) {
           ))}
         </div>
       </div>
-      <div ref={props.bodyRef} className="flex-1 min-h-0 overflow-auto" style={{ scrollbarGutter: 'stable' }}>
+      <div ref={props.bodyRef} className="flex-1 min-h-0 overflow-x-auto overflow-y-hidden">
         <div className="min-w-[1900px]">
           {props.tasks.map((task) => {
             const status = getDerivedTaskStatus(task, props.today)

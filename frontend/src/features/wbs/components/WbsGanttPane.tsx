@@ -18,12 +18,12 @@ type Props = {
 export function WbsGanttPane(props: Props) {
   const cells = buildGanttDateCells(props.ganttStartDate, props.ganttEndDate, props.today)
   const monthGroups = buildMonthGroups(cells)
-  const axisWidth = Math.max(cells.length * GANTT_CELL_WIDTH, 2200)
+  const axisWidth = cells.length * GANTT_CELL_WIDTH
   const todayLineLeft = getTodayLineLeft(cells, GANTT_CELL_WIDTH)
 
   return (
     <section className="flex h-full min-w-0 flex-col rounded-xl border border-slateInk/60 bg-slateInk/10">
-      <div ref={props.headerRef} className="overflow-x-auto overflow-y-hidden border-b border-slateInk/60">
+      <div ref={props.headerRef} className="overflow-hidden border-b border-slateInk/60">
         <div className="relative min-w-max" style={{ width: axisWidth, height: WBS_HEADER_HEIGHT }}>
           {todayLineLeft >= 0 ? (
             <div className="absolute top-0 bottom-0 z-10 w-px bg-amber-400" style={{ left: todayLineLeft }} />
